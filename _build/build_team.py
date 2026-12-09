@@ -49,13 +49,14 @@ TEAM = [
         "book": None, "instagram": None,
         "about": {},
     },
-    {
-        "id": "hannah", "name": "Hannah", "role": "Nails.",
-        "intro": None,
-        "menus": ["manicures", "pedicures"],
-        "book": None, "instagram": "nailtechhannah",
-        "about": {},
-    },
+    # Hannah is hidden for now (still working elsewhere). Uncomment to bring her back.
+    # {
+    #     "id": "hannah", "name": "Hannah", "role": "Nails.",
+    #     "intro": None,
+    #     "menus": ["manicures", "pedicures"],
+    #     "book": None, "instagram": "nailtechhannah",
+    #     "about": {},
+    # },
     {
         "id": "kennedy", "name": "Kennedy", "role": "Waxing.",
         "intro": None,

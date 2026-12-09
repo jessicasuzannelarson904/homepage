@@ -215,7 +215,7 @@ img { max-width: 100%; display: block; }
 
 /* Team */
 .team { padding: var(--section) var(--gutter) 0; }
-.people { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
+.people { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
 .photo--portrait { aspect-ratio: 4 / 5; margin-bottom: 14px; }
 .people h3 { font-size: var(--step-1); font-weight: 500; color: var(--wine); }
 .people p { font-size: var(--step--1); }
@@ -577,9 +577,6 @@ img { max-width: 100%; display: block; }
 }
 
 /* Join-our-team box: sits in the team grid where a portrait would go */
-@media (max-width: 1200px) and (min-width: 961px) {
-  .people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
 .join__link { display: block; text-decoration: none; color: inherit; }
 .join__box {
   position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;

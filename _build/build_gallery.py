@@ -14,7 +14,8 @@ SITE = pathlib.Path(sys.argv[1])
 ALBUMS = [
     {"id": "angelina", "name": "Angelina", "work": "Structured gel, Gel-X, nail art and Sleepy Time Pedicures", "instagram": "nailsbyangelinab"},
     {"id": "jessica", "name": "Jessica", "work": "Permanent makeup, waxing, lash lifts and brows", "instagram": "thejaxwaxlady"},
-    {"id": "hannah", "name": "Hannah", "work": "Manicures, pedicures and nail art", "instagram": "nailtechhannah"},
+    # Hidden for now; uncomment to bring Hannah back.
+    # {"id": "hannah", "name": "Hannah", "work": "Manicures, pedicures and nail art", "instagram": "nailtechhannah"},
     {"id": "kennedy", "name": "Kennedy", "work": "Waxing", "instagram": "waxbykennedyjax"},
 ]
 EVENTS = []   # e.g. [("Grand opening", "March 2027", "https://...")]

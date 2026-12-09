@@ -18,7 +18,7 @@ How it works
 import json, os, re, sys, pathlib, urllib.request, urllib.parse
 
 SITE = pathlib.Path(sys.argv[1])
-HANDLES = ["thejaxwaxlady", "nailsbyangelinab", "waxbykennedyjax", "nailtechhannah"]
+HANDLES = ["thejaxwaxlady", "nailsbyangelinab", "waxbykennedyjax"]  # add "nailtechhannah" when Hannah is back
 KEEP = 5          # posts shown per provider
 API = "https://graph.instagram.com"
 
