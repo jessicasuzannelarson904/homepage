@@ -30,6 +30,8 @@ jobs:
 
       - name: Pull the latest Instagram posts
         env:
+          # Renew the 60-day Instagram keys only when they can be saved back (next step).
+          IG_REFRESHED_FILE: ${{ secrets.GH_SECRETS_TOKEN != '' && format('{0}/ig_tokens', runner.temp) || '' }}
           IG_TOKEN_THEJAXWAXLADY: ${{ secrets.IG_TOKEN_THEJAXWAXLADY }}
           IG_TOKEN_NAILSBYANGELINAB: ${{ secrets.IG_TOKEN_NAILSBYANGELINAB }}
           IG_TOKEN_WAXBYKENNEDYJAX: ${{ secrets.IG_TOKEN_WAXBYKENNEDYJAX }}
@@ -37,6 +39,22 @@ jobs:
         run: |
           python3 _build/fetch_instagram.py .
           python3 _build/build_gallery.py .
+
+      - name: Save the renewed Instagram keys
+        env:
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          f="$RUNNER_TEMP/ig_tokens"
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::GH_SECRETS_TOKEN is not set, so Instagram keys are not being renewed. They stop working 60 days after they were made."
+            exit 0
+          fi
+          [ -s "$f" ] || exit 0
+          while IFS=$'\t' read -r name value; do
+            printf '%s' "$value" | gh secret set "$name" --repo "$GITHUB_REPOSITORY"
+            echo "Renewed $name"
+          done < "$f"
+          rm -f "$f"
 
       - name: Save the new posts
         run: |

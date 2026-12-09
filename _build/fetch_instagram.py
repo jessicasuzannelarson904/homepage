@@ -11,8 +11,11 @@ How it works
 - Tokens are read from environment variables, never from files in the site folder:
       IG_TOKEN_THEJAXWAXLADY, IG_TOKEN_NAILSBYANGELINAB, IG_TOKEN_WAXBYKENNEDYJAX, IG_TOKEN_NAILTECHHANNAH
   (the handle in capitals, with anything that isn't a letter or number turned into _).
-- Each run refreshes every token (long-lived tokens last 60 days; refreshing weekly keeps them alive),
-  downloads the newest images into assets/instagram/<handle>/ (Instagram's own image links expire),
+- Long-lived tokens last 60 days. Each run renews them, and Instagram hands back a NEW token each time,
+  so the new one has to be saved. On GitHub, the workflow saves it back to the repository's secrets
+  (that needs the GH_SECRETS_TOKEN secret; see .github/workflows/publish.yml). Renewal only happens when
+  IG_REFRESHED_FILE is set, so a token is never renewed unless the new one can be saved.
+- Each run also downloads the newest images into assets/instagram/<handle>/ (Instagram's own image links expire),
   and writes feeds/<handle>.json, which build_gallery.py reads.
 - An account with no token, or that fails, is skipped and keeps its last saved posts."""
 import json, os, re, sys, pathlib, urllib.request, urllib.parse
@@ -32,13 +35,29 @@ def get_json(url):
         return json.load(r)
 
 
-def fetch(handle, token):
-    # Refresh first so the token never lapses. A refresh can fail for a token under 24 hours old; that's fine.
+REFRESHED = os.environ.get("IG_REFRESHED_FILE")
+
+
+def renew(handle, token):
+    """Swap the token for a fresh 60-day one and record it so the workflow can save it.
+    Instagram refuses tokens under 24 hours old; then we just keep using the current one."""
+    if not REFRESHED:
+        return token
     try:
         new = get_json(f"{API}/refresh_access_token?grant_type=ig_refresh_token&access_token={urllib.parse.quote(token)}")
-        token = new.get("access_token", token)
     except Exception:
-        pass
+        return token
+    fresh = new.get("access_token")
+    if not fresh or fresh == token:
+        return token
+    print(f"::add-mask::{fresh}")   # hide it from GitHub's logs
+    with open(REFRESHED, "a") as f:
+        f.write(f"{env_name(handle)}\t{fresh}\n")
+    return fresh
+
+
+def fetch(handle, token):
+    token = renew(handle, token)
     fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp"
     data = get_json(f"{API}/me/media?fields={fields}&limit=20&access_token={urllib.parse.quote(token)}")
     out_dir = SITE / "assets" / "instagram" / handle
