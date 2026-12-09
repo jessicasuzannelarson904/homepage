@@ -1,7 +1,7 @@
 """Builds faq.html. Run from the homepage folder:  python3 _build/build_faq.py .
 Shell (head, header, footer) comes from services.html, like build_site.py.
 Sources: Moxi Brand Voice Guide (booking policy), Moxi Website Map (FAQ topics),
-thejaxwaxbabes.glossgenius.com prep/aftercare notes (Dec 2026), and Jessica's answers in chat."""
+thejaxwaxbabes.glossgenius.com prep/aftercare notes (Dec 2026), and Jessica's answers in chat. Nails section reviewed by Angelina (Dec 2026)."""
 import re, sys, pathlib
 
 SITE = pathlib.Path(sys.argv[1])
@@ -127,41 +127,43 @@ FAQ = [
     ("nails", "Nails",
      "Nail health comes first. No acrylics, no thinning your natural nail, and careful cuticle work every time.",
      [
-        ("what-to-expect", "What happens at a manicure?",
-         "<p>Every manicure is dry, with Russian and European-style cuticle work: detailed, careful prep that gives a cleaner, longer-lasting result. Then we build strength or length on your natural nail with structured gel or Gel-X, or finish in gel polish.</p>"),
-        ("russian", "What is a Russian or European-style manicure?",
-         "<p>Both focus on the cuticle. Instead of soaking your hands and cutting around the nail, we work on a dry nail and gently lift and clean the cuticle area. It looks cleaner, grows out neater and lets product sit closer to the cuticle, so your manicure lasts longer.</p>"),
+        ("russian", "What happens at a manicure? What’s a Russian or European-style manicure?",
+         "<p>Every manicure at Moxi is Russian or European-style. It’s a completely dry manicure, done with an e-file, that focuses on your cuticle and the skin around your nail plate. That precise prep lets us apply product much more cleanly, so your manicure looks neater and lasts longer.</p>"
+         "<p>Once your nails are prepped, we finish with structured gel, Gel-X or gel polish.</p>"),
         ("thin", "Will you file my nails down thin?",
-         "<p>Never. Your natural nail should never be filed down thin. We only lightly prep the surface so product can bond, then build strength on top. A manicure should protect your nails, not damage them.</p>"),
+         "<p>No! The e-file bits we use are made of very fine diamond particles, gentle enough to use on skin. We clean up the cuticle area and lightly prep the surface. Your natural nail stays strong.</p>"),
         ("which-service", "Structured gel or Gel-X: which is right for me?",
          "<p>Structured gel is builder gel applied over your natural nail. It adds strength so your own nails can grow out without breaking. Choose it if you like your natural length, or want to grow it. Gel-X uses soft gel extensions for instant length and shape. Choose it if you want longer nails now. Not sure? Book structured gel, and we’ll talk through it at your appointment.</p>"),
+        ("hard-soft-gel", "What’s the difference between hard gel and soft gel?",
+         "<ul>"
+         "<li><strong>Hard gel</strong> is more rigid. It’s ideal for medium to long nails that need more structure. It doesn’t soak off, so it can only be removed with an e-file.</li>"
+         "<li><strong>Soft gel</strong> is still a strong product, but it has more flex than hard gel. It’s great for shorter nails that need just a little reinforcement, and it can be soaked off.</li>"
+         "</ul>"),
         ("gel-damage", "Will gel damage my nails?",
-         "<p>Gel itself doesn’t damage nails. Damage comes from aggressive filing, prying, and picking or peeling product off. We prep gently and never thin your nail, and we remove product carefully when it’s time. Your part is simple: don’t peel it. If you want it off, book a removal.</p>"),
+         "<p>No! Gel itself will never damage your nail plate. Damage comes from improper prep or improper removal. And yes, picking at or ripping off your nails counts as improper removal. If you want your set off, book a removal and let us take care of it.</p>"),
         ("uv-lamp", "Is the nail lamp safe?",
-         "<p>Dermatologists consider the risk from nail lamps low, but UV exposure adds up over time. If you get gel manicures often, put on a broad-spectrum SPF 30 or higher before your appointment, or bring a pair of fingerless UV gloves. We’re happy to work around either.</p>"),
+         "<p>Yes! Our lamps are an LED/UV combo, so the UV you get during an appointment is extremely low. You’ll get more UV walking through the parking lot to your car.</p>"),
         ("art", "How do I book nail art?",
-         "<p>Add a nail art level to your manicure when you book: Level 1 for simple designs like French tips or chrome, Level 2 for hand-painted designs across all ten nails, Level 3 for intricate work like 3D art, characters and lettering. Or choose Artist’s choice and let your nail artist design it.</p>"),
+         "<p>We group nail art into levels to make booking easier. Add one to your manicure when you book, and each level’s description lists the designs it includes. Still not sure which one fits? Text us and we’ll help you choose.</p>"),
         ("inspo", "I have an intricate design in mind. What should I do?",
-         f"<p>Text your inspiration photos to {TEXT} before your appointment. We’ll tell you which art level fits and whether you need extra time. Every set is hand-done, so yours will be inspired by the photo, not a copy of it.</p>"),
+         f"<p>Text your nail artist at {TEXT} before you book, with your inspiration photos. We’ll make sure enough time is set aside for your appointment, so your design never feels rushed.</p>"),
         ("other-salon", "I have product on my nails from another salon. Can you work over it?",
-         "<p>No. We only work over product we applied, because we can’t vouch for what’s underneath. Book a foreign soak-off first, and we’ll remove it gently before your manicure.</p>"),
+         "<p>Nope. Book a foreign soak-off along with your manicure, and we’ll remove it gently first. If you come in with another salon’s product and haven’t booked a removal, we may have to cancel your appointment.</p>"),
+        ("how-often-nails", "How often should I book?",
+         "<p>Every 3–4 weeks, depending on your lifestyle. As your nails grow, the balance shifts toward the tips, so staying on schedule keeps them strong and looking fresh.</p>"),
+        ("last", "How do I make my manicure last, and care for my nails at home?",
+         "<ul>"
+         "<li><strong>Pick a length that fits your life.</strong> This makes the biggest difference.</li>"
+         "<li><strong>Treat your nails like jewels, not tools.</strong></li>"
+         "<li><strong>Wear gloves</strong> for dishes, cleaning, yard work and anything rough.</li>"
+         "<li><strong>Use cuticle oil every day,</strong> on your fingers and your toes.</li>"
+         "</ul>"),
         ("dry-pedi", "What is a dry pedicure?",
          "<p>A pedicure without a soaking tub. Our Sleepy Time Pedicure happens on a full spa bed: callus care, a scrub, a slow massage and hot towels. No soaking means no waterlogged nails, so polish lasts longer. It’s also more hygienic than a shared tub.</p>"),
         ("callus", "Where’s the cheese grater?",
          "<p>We don’t use one. Shaving or grating off calluses removes too much skin, and your feet respond by building calluses back faster and thicker. It can also open skin to infection. We soften and smooth instead, so your feet stay comfortable longer.</p>"),
         ("nail-contra", "When should I reschedule a nail appointment?",
          "<p>Reschedule if you have signs of a nail or skin infection, like nail fungus, an open cut, a wart or swelling around the nail. We can’t work over it safely, and we’d rather you see your doctor first.</p>"),
-        ("last", "How do I make my manicure last?",
-         "<ul>"
-         "<li>Use cuticle oil every day. It keeps nails flexible and product bonded.</li>"
-         "<li>Wear gloves for cleaning and dishes.</li>"
-         "<li>Don’t use your nails as tools, and never pick or peel product off. Peeling takes layers of your natural nail with it.</li>"
-         "<li>Rebook every 3–4 weeks.</li>"
-         "</ul>"),
-        ("how-often-nails", "How often should I book?",
-         "<p>Every 3–4 weeks. As your nails grow, the balance shifts toward the tips, which puts stress on the nail and makes breaks more likely. Booking on schedule keeps your nails strong and your manicure looking fresh.</p>"),
-        ("hand-foot", "How should I care for my hands and feet at home?",
-         "<p>Moisturize your hands after washing, and wear SPF on the backs of your hands. For feet, use a rich foot cream at night and wear socks over it. Keep calluses soft rather than cutting them, and leave the rest to your next pedicure.</p>"),
      ]),
     ("lashes-brows", "Lash lifts &amp; brow lamination",
      "Your own lashes and brows, lifted, shaped and tinted. No extensions to maintain.",
