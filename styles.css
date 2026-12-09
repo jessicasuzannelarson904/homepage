@@ -797,10 +797,9 @@ a.album__tile:focus-visible { outline: 2px solid var(--wine); outline-offset: 3p
 }
 a.album__tile::before { display: none; }
 
-/* Coming-soon banner in the hero: keep its 2:1 shape at every size so no words get cropped */
+/* Coming-soon banner in the hero: keep its 16:9 shape at every size so no words get cropped */
 .hero__photo--banner, .hero__photo--banner a { display: block; }
-.hero__photo--banner { aspect-ratio: 2 / 1; }
+.hero__photo--banner { aspect-ratio: 1366 / 768; }
 .hero__photo--banner a:focus-visible { outline: 3px solid var(--wine); outline-offset: -3px; border-radius: var(--radius); }
-/* On phones the banner's own Instagram line is too small to read, so show a real link under it */
-.hero__gram { display: none; }
-@media (max-width: 680px) { .hero__gram { display: block; margin-top: 12px; font-size: var(--step--1); } }
+/* Instagram link under the coming-soon banner */
+.hero__gram { margin-top: 12px; font-size: var(--step--1); }
