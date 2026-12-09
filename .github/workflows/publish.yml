@@ -1,0 +1,58 @@
+# Publishes the site to GitHub Pages.
+# Runs when you push changes, every Monday morning (to pull the providers' latest Instagram posts),
+# and any time you click "Run workflow" on the Actions tab.
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 13 * * 1"   # Mondays, 9am Eastern (8am in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # to save the week's Instagram posts back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull the latest Instagram posts
+        env:
+          IG_TOKEN_THEJAXWAXLADY: ${{ secrets.IG_TOKEN_THEJAXWAXLADY }}
+          IG_TOKEN_NAILSBYANGELINAB: ${{ secrets.IG_TOKEN_NAILSBYANGELINAB }}
+          IG_TOKEN_WAXBYKENNEDYJAX: ${{ secrets.IG_TOKEN_WAXBYKENNEDYJAX }}
+          IG_TOKEN_NAILTECHHANNAH: ${{ secrets.IG_TOKEN_NAILTECHHANNAH }}
+        run: |
+          python3 _build/fetch_instagram.py .
+          python3 _build/build_gallery.py .
+
+      - name: Save the new posts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A feeds assets/instagram gallery.html 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Weekly Instagram update" && git push)
+
+      - name: Stage the public files
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '_build' --exclude '.github' --exclude '.git' --exclude '_site' --exclude 'archive' ./ _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
